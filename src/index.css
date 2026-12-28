@@ -32,19 +32,156 @@
     background: rgba(0, 0, 0, 0.25);
 }
 
-/* Timeline card styles */
+/* Timeline card styles — Liquid Glass (Light & Dark) */
 .timeline-card {
-    background: rgba(255, 255, 255, 0.5);
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.05);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.22) 100%);
+    -webkit-backdrop-filter: blur(16px) saturate(1.35) brightness(1.04);
+    backdrop-filter: blur(16px) saturate(1.35) brightness(1.04);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.92),
+        inset 0 -2px 8px rgba(0, 122, 255, 0.06),
+        0 10px 28px -12px rgba(0, 40, 90, 0.16);
+    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.timeline-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(120% 80% at 20% 0%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 55%);
+    pointer-events: none;
+    opacity: 0.7;
+    transition: opacity 0.35s ease;
 }
 
 .timeline-item:hover .timeline-card {
-    background: rgba(255, 255, 255, 0.9);
-    box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.08);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.34) 100%);
+    border-color: rgba(255, 255, 255, 0.95);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 1),
+        inset 0 -2px 10px rgba(0, 122, 255, 0.12),
+        0 18px 40px -12px rgba(0, 60, 130, 0.22);
     transform: translateY(-2px);
-    border-color: #fff;
+}
+
+.timeline-item:hover .timeline-card::before {
+    opacity: 1;
+}
+
+.dark .timeline-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(12, 20, 42, 0.32) 100%);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4) brightness(1.06);
+    backdrop-filter: blur(16px) saturate(1.4) brightness(1.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.32),
+        inset 0 -2px 10px rgba(56, 189, 248, 0.10),
+        0 14px 36px -14px rgba(0, 0, 0, 0.65);
+}
+
+.dark .timeline-card::before {
+    background: radial-gradient(120% 80% at 20% 0%, rgba(255, 255, 255, 0.16) 0%, rgba(56, 189, 248, 0.04) 40%, transparent 65%);
+}
+
+.dark .timeline-item:hover .timeline-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.13) 0%, rgba(16, 32, 68, 0.42) 100%);
+    border-color: rgba(125, 211, 252, 0.32);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.48),
+        inset 0 -2px 12px rgba(56, 189, 248, 0.18),
+        0 20px 44px -12px rgba(0, 0, 0, 0.78);
+}
+
+.timeline-card-active {
+    background: linear-gradient(135deg, rgba(235, 248, 255, 0.65) 0%, rgba(236, 253, 245, 0.35) 100%);
+    border-color: rgba(0, 122, 255, 0.32);
+}
+
+.dark .timeline-card-active {
+    background: linear-gradient(135deg, rgba(0, 122, 255, 0.16) 0%, rgba(16, 185, 129, 0.10) 55%, rgba(12, 20, 42, 0.36) 100%);
+    border-color: rgba(56, 189, 248, 0.34);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.40),
+        inset 0 -2px 14px rgba(16, 185, 129, 0.16),
+        0 16px 40px -12px rgba(0, 0, 0, 0.7);
+}
+
+/* Reusable Liquid Glass Panel & Chip (Light & Dark) */
+.liquid-glass-panel {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.20) 100%);
+    -webkit-backdrop-filter: blur(18px) saturate(1.35) brightness(1.04);
+    backdrop-filter: blur(18px) saturate(1.35) brightness(1.04);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.92),
+        inset 0 -2px 10px rgba(0, 122, 255, 0.06),
+        0 16px 40px -16px rgba(0, 40, 90, 0.18);
+    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.liquid-glass-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(120% 75% at 18% 0%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 55%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.dark .liquid-glass-panel {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(10, 18, 40, 0.34) 100%);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4) brightness(1.06);
+    backdrop-filter: blur(18px) saturate(1.4) brightness(1.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.30),
+        inset 0 -2px 12px rgba(56, 189, 248, 0.10),
+        0 18px 44px -16px rgba(0, 0, 0, 0.72);
+}
+
+.dark .liquid-glass-panel::before {
+    background: radial-gradient(120% 75% at 18% 0%, rgba(255, 255, 255, 0.15) 0%, rgba(56, 189, 248, 0.04) 40%, transparent 65%);
+}
+
+.liquid-glass-chip {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.28) 100%);
+    -webkit-backdrop-filter: blur(10px) saturate(1.3);
+    backdrop-filter: blur(10px) saturate(1.3);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.9),
+        0 4px 12px -6px rgba(0, 40, 90, 0.14);
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.liquid-glass-chip:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.45) 100%);
+    border-color: rgba(0, 122, 255, 0.35);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 1),
+        0 8px 18px -6px rgba(0, 122, 255, 0.2);
+    transform: translateY(-1px);
+}
+
+.dark .liquid-glass-chip {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(15, 25, 50, 0.30) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.26),
+        0 6px 16px -6px rgba(0, 0, 0, 0.55);
+}
+
+.dark .liquid-glass-chip:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(20, 42, 84, 0.45) 100%);
+    border-color: rgba(125, 211, 252, 0.38);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.45),
+        0 8px 20px -6px rgba(56, 189, 248, 0.25);
 }
 
 .timeline-item:hover .timeline-dot {

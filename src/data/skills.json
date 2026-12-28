@@ -1,15 +1,51 @@
 [
     {
+        "name": "TypeScript",
+        "category": "web",
+        "icon_url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
+        "color_class": "bg-blue-100"
+    },
+    {
         "name": "React",
         "category": "web",
         "icon_url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
         "color_class": "bg-sky-100"
     },
     {
+        "name": "Next.js",
+        "category": "web",
+        "icon_url": "https://cdn.simpleicons.org/nextdotjs/000000",
+        "color_class": "bg-gray-100"
+    },
+    {
+        "name": "Node.js",
+        "category": "web",
+        "icon_url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
+        "color_class": "bg-green-100"
+    },
+    {
+        "name": "Vite",
+        "category": "web",
+        "icon_url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg",
+        "color_class": "bg-purple-100"
+    },
+    {
+        "name": "Tailwind CSS",
+        "category": "web",
+        "icon_url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
+        "color_class": "bg-cyan-100"
+    },
+    {
         "name": "Hono",
         "category": "web",
         "icon_url": "https://cdn.simpleicons.org/hono/E36002",
         "color_class": "bg-orange-100"
+    },
+    {
+        "name": "Docker",
+        "category": "web",
+        "icon_url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
+        "color_class": "bg-sky-100"
     },
     {
         "name": "Laravel",
@@ -30,6 +66,12 @@
         "category": "web",
         "icon_url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg",
         "color_class": "bg-indigo-100"
+    },
+    {
+        "name": "Python",
+        "category": "web",
+        "icon_url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
+        "color_class": "bg-yellow-100"
     },
     {
         "name": "HTML5",

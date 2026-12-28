@@ -46,9 +46,9 @@ export default function EcosystemSection() {
                     </p>
                 </div>
 
-                {/* Categorized Skills & Tools Card */}
-                <div className="rounded-3xl p-6 sm:p-8 md:p-10 bg-white/75 dark:bg-[#111318]/85 backdrop-blur-md border border-gray-200/80 dark:border-white/10 shadow-sm transition-colors duration-300">
-                    <div className="space-y-7 md:space-y-8">
+                {/* Categorized Skills & Tools Card — Liquid Glass */}
+                <div className="liquid-glass-panel rounded-3xl p-6 sm:p-8 md:p-10">
+                    <div className="space-y-7 md:space-y-8 relative z-10">
                         {groupedCategories.map((category) => (
                             <div
                                 key={category.key}
@@ -64,12 +64,12 @@ export default function EcosystemSection() {
                                 {/* Right Column: Skill Chips */}
                                 <div className="flex-1 flex flex-wrap gap-2.5">
                                     {category.items.map((tool) => {
-                                        const isDarkInvert = ['OpenAI', 'GitHub'].includes(tool.name);
+                                        const isDarkInvert = ['OpenAI', 'GitHub', 'Next.js'].includes(tool.name);
                                         return (
                                             <div
                                                 key={tool.name}
                                                 title={tool.name}
-                                                className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-gray-100/80 dark:bg-[#1A1C22] border border-gray-200/90 dark:border-white/10 hover:bg-white dark:hover:bg-[#23262F] hover:border-gray-300 dark:hover:border-white/25 hover:shadow-xs transition-all duration-200 cursor-default select-none"
+                                                className="group liquid-glass-chip inline-flex items-center gap-2 px-3 py-1.5 rounded-lg cursor-default select-none"
                                             >
                                                 <img
                                                     src={getAssetPath(

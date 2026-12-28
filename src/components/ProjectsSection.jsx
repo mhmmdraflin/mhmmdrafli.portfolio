@@ -1,289 +1,174 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import projectsData from '../data/projects.json';
 import webProjectsData from '../data/webProjects.json';
-import PhoneMockup from './PhoneMockup';
-import LaptopMockup from './LaptopMockup';
 import { getAssetPath } from '../utils/assets';
 import { useLang } from '../context/LanguageContext';
 import translations from '../i18n/translations';
 
-// Helper to get dynamic classes for mobile animation + desktop hover
-const getLeftPhoneClasses = () => {
-    const base = "absolute z-10 transform -translate-x-16 md:-translate-x-32 translate-y-8 -rotate-y-[25deg] rotate-z-[-5deg] transition-all duration-700 ease-out hover:!z-20";
-    const desktopHover = "md:group-hover/phones:-translate-x-40 md:group-hover/phones:rotate-y-[-15deg] md:group-hover/phones:scale-90";
-    return `${base} ${desktopHover}`;
+const resolveImagePath = (img) => {
+    if (!img) return null;
+    if (img.startsWith('http')) return img;
+    const cleanImg = img.replace(/^(\/?assets\/images\/)/, '');
+    return getAssetPath(`assets/images/${cleanImg}`);
 };
 
-const getRightPhoneClasses = () => {
-    const base = "absolute z-10 transform translate-x-16 md:translate-x-32 translate-y-8 rotate-y-[25deg] rotate-z-[5deg] transition-all duration-700 ease-out hover:!z-20";
-    const desktopHover = "md:group-hover/phones:translate-x-40 md:group-hover/phones:rotate-y-[15deg] md:group-hover/phones:scale-90";
-    return `${base} ${desktopHover}`;
-};
+function GitHubIcon() {
+    return (
+        <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+        </svg>
+    );
+}
 
-const ProjectItem = ({ project, index, t, lang, onViewCaseStudy }) => {
-    const isEven = index % 2 === 0;
+function ProjectCard({ project, type, lang, onViewCaseStudy }) {
+    const title = lang === 'id' ? (project.title_id || project.title) : (project.title_en || project.title);
+    const description = lang === 'id' ? project.description_id : project.description_en;
 
-    // Swipe refs
-    const touchStartX = React.useRef(null);
-    const touchEndX = React.useRef(null);
+    // Collect preview images
+    const mobileImages = Array.isArray(project.images)
+        ? project.images.map(resolveImagePath).filter(Boolean).slice(0, 3)
+        : project.images
+            ? [resolveImagePath(project.images)]
+            : [];
+    const webImage = resolveImagePath(project.image);
 
-    // State for the "rotation" of the phone slots.
-    const [rotationOffset, setRotationOffset] = useState(0);
-
-    // Helpers
-    const getProjectImages = (project) => {
-        if (!project.images) return null;
-        const prependPath = (img) => {
-            if (!img) return null;
-            if (img.startsWith('http')) return img;
-            const cleanImg = img.replace(/^(\/?assets\/images\/)/, '');
-            return getAssetPath(`assets/images/${cleanImg}`);
-        };
-        return Array.isArray(project.images) ? project.images.map(prependPath) : prependPath(project.images);
-    };
-
-    const projectImages = getProjectImages(project) || [];
-    const isMulti = Array.isArray(projectImages);
-    const imagesList = isMulti ? projectImages : [projectImages];
-
-    // Determine which image goes to which slot based on rotationOffset
-    const normalizedImages = isMulti && imagesList.length === 2 ? [...imagesList, imagesList[0]] : imagesList;
-    const workingImages = isMulti ? normalizedImages : [imagesList[0]];
-
-    const getSlotClass = (imageIndex) => {
-        const count = workingImages.length;
-        const effectivePos = (imageIndex - rotationOffset) % count;
-        const normalizedPos = effectivePos < 0 ? effectivePos + count : effectivePos;
-
-        if (normalizedPos === 0) {
-            return "absolute z-30 transition-all duration-500 scale-100 opacity-100 translate-x-0"; // Center
-        } else if (normalizedPos === 1) {
-            return getRightPhoneClasses(); // Right
-        } else {
-            return getLeftPhoneClasses(); // Left
-        }
-    };
-
-    // Swipe Logic
-    const minSwipeDistance = 50;
-
-    const onTouchStart = (e) => {
-        touchEndX.current = null;
-        touchStartX.current = e.targetTouches[0].clientX;
-    };
-
-    const onTouchMove = (e) => {
-        touchEndX.current = e.targetTouches[0].clientX;
-    };
-
-    const onTouchEnd = () => {
-        if (!touchStartX.current || !touchEndX.current) return;
-        const distance = touchStartX.current - touchEndX.current;
-        const isLeftSwipe = distance > minSwipeDistance;
-        const isRightSwipe = distance < -minSwipeDistance;
-
-        if (isLeftSwipe) {
-            setRotationOffset((prev) => prev + 1);
-        }
-        if (isRightSwipe) {
-            setRotationOffset((prev) => prev - 1);
-        }
-    };
+    const hasDistinctWebsite = project.liveDemo && project.liveDemo !== project.github;
+    const hasGithub = Boolean(project.github);
 
     return (
-        <div className={`flex flex-col ${isEven ? 'md:flex-row' : 'md:flex-row-reverse'} items-center gap-12 md:gap-20 group`}>
-            {/* Phone Mockup Side */}
-            <div className="flex-1 w-full max-w-md md:max-w-none flex justify-center perspective-[2000px]">
-
-                {/* Unified 3D Responsive View */}
-                <div
-                    className="relative w-full h-[500px] md:h-[600px] flex items-center justify-center perspective-[1200px] group/phones transform md:scale-100 scale-[0.75] transition-transform duration-500 mb-8 md:mb-0"
-                    onTouchStart={isMulti ? onTouchStart : undefined}
-                    onTouchMove={isMulti ? onTouchMove : undefined}
-                    onTouchEnd={isMulti ? onTouchEnd : undefined}
-                >
-                    {isMulti ? (
-                        <>
-                            {/* Render permanent phones for each image, animate their positions */}
-                            {workingImages.slice(0, 3).map((img, idx) => (
-                                <div key={idx} className={`${getSlotClass(idx)} transition-all duration-500 ease-in-out`}>
-                                    <PhoneMockup project={{ ...project, image: img }} />
+        <article
+            onClick={() => onViewCaseStudy && onViewCaseStudy(project)}
+            onKeyDown={(e) => {
+                if ((e.key === 'Enter' || e.key === ' ') && onViewCaseStudy) {
+                    e.preventDefault();
+                    onViewCaseStudy(project);
+                }
+            }}
+            role="button"
+            tabIndex={0}
+            className="group liquid-glass-panel rounded-2xl hover:shadow-2xl hover:-translate-y-1 flex flex-col cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF]"
+        >
+            {/* Preview Media Area */}
+            <div className="relative z-10 h-56 sm:h-64 w-full overflow-hidden bg-gradient-to-br from-slate-100/70 via-white/40 to-blue-50/40 dark:from-[#161923]/65 dark:via-[#0E1424]/50 dark:to-[#181D2B]/65 border-b border-white/50 dark:border-white/10">
+                {type === 'web' && webImage ? (
+                    <img
+                        src={webImage}
+                        alt={title}
+                        className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
+                ) : mobileImages.length > 0 ? (
+                    <div className="w-full h-full flex items-end justify-center gap-3 px-6 pt-6 overflow-hidden">
+                        {mobileImages.map((img, idx) => {
+                            const isCenter = mobileImages.length === 3 ? idx === 1 : idx === 0;
+                            return (
+                                <div
+                                    key={idx}
+                                    className={`relative rounded-t-2xl overflow-hidden border-[3px] border-b-0 border-gray-900/90 dark:border-white/15 bg-black shadow-lg transition-transform duration-500 ease-out ${
+                                        isCenter
+                                            ? 'w-[36%] h-[92%] z-10 group-hover:-translate-y-1.5'
+                                            : 'w-[31%] h-[82%] opacity-90 group-hover:-translate-y-0.5'
+                                    }`}
+                                >
+                                    <img
+                                        src={img}
+                                        alt={`${title} preview ${idx + 1}`}
+                                        className="w-full h-full object-cover object-top"
+                                    />
                                 </div>
-                            ))}
-
-                            {/* Mobile Instruction Hint */}
-                            <div className="absolute -bottom-8 md:hidden text-gray-400 text-xs tracking-widest uppercase animate-pulse flex items-center gap-2">
-                                <span className="material-symbols-outlined text-sm">swipe</span>
-                                {t.projects.swipeToRotate}
-                            </div>
-                        </>
-                    ) : (
-                        <div className="group-hover:scale-105 transition-transform duration-700 ease-out">
-                            <PhoneMockup project={{ ...project, image: imagesList[0] }} />
-                        </div>
-                    )}
-                </div>
-            </div>
-
-            {/* Content Side */}
-            <div className="flex-1 text-center md:text-left px-4 md:px-0">
-                <div className="flex items-center justify-center md:justify-start gap-3 mb-4">
-                    {project.icon && project.icon.includes('.') ? (
-                        <img
-                            src={getAssetPath(`assets/images/${project.icon}`)}
-                            alt={lang === 'id' ? (project.title_id || project.title) : (project.title_en || project.title)}
-                            className="w-8 h-8 object-contain"
-                        />
-                    ) : (
-                        <span className="material-symbols-outlined text-[#007AFF] text-3xl">{project.icon}</span>
-                    )}
-                    <span className="text-xs font-bold tracking-widest text-[#86868B] uppercase border border-gray-200 px-2 py-1 rounded bg-white">
-                        {project.year}
-                    </span>
-                    {project.status === 'In Progress' ? (
-                        <div className="flex items-center gap-1.5 px-3 py-1 bg-gradient-to-r from-amber-500 to-orange-500 rounded-md">
-                            <span className="material-symbols-outlined text-[10px] text-white font-bold animate-spin">sync</span>
-                            <span className="text-[10px] font-bold tracking-widest text-white uppercase">
-                                {project.status}
-                            </span>
-                        </div>
-                    ) : project.status && (
-                        <span className="text-xs font-bold tracking-widest text-amber-500 uppercase border border-amber-200 px-2 py-1 rounded bg-amber-50/50">
-                            {project.status}
+                            );
+                        })}
+                    </div>
+                ) : (
+                    <div className="w-full h-full flex items-center justify-center text-gray-300 dark:text-white/20">
+                        <span className="material-symbols-outlined text-5xl">
+                            {type === 'web' ? 'laptop_mac' : 'smartphone'}
                         </span>
-                    )}
-                </div>
-
-                {(project.association_id || project.association_en) && (
-                    <h4 className="mt-1 text-[#86868B] text-[10px] font-bold uppercase tracking-wide max-w-xs mx-auto md:mx-0">
-                        {lang === 'id' ? (project.association_id || project.association) : (project.association_en || project.association)}
-                    </h4>
+                    </div>
                 )}
 
-                <div className="flex items-center justify-center md:justify-start gap-3 mb-2">
-                    <h3 className="text-3xl md:text-4xl font-extrabold text-[#1D1D1F] dark:text-white transition-colors duration-300">
-                        {lang === 'id' ? (project.title_id || project.title) : (project.title_en || project.title)}
-                    </h3>
-                </div>
-                <p className="text-[#007AFF] font-semibold text-lg mb-4">{lang === 'id' ? project.subtitle_id : project.subtitle_en}</p>
-                <p className="text-[#86868B] text-base leading-relaxed mb-8 max-w-md mx-auto md:mx-0">
-                    {lang === 'id' ? project.description_id : project.description_en}
-                </p>
-
-                {/* Tech Stack */}
-                <div className="flex flex-wrap justify-center md:justify-start gap-2 mb-8">
-                    {project.techStack && project.techStack.map((tech) => {
-                        const dotColor = tech.color ? tech.color.replace('text-', 'bg-') : 'bg-gray-400';
-                        return (
-                            <span
-                                key={tech.name}
-                                className="flex items-center gap-1.5 px-3 py-1 text-[11px] font-bold text-gray-700 bg-gray-50 border border-gray-200 rounded-full shadow-sm"
+                {/* Floating Action Pills (Top-Right) */}
+                {(hasDistinctWebsite || hasGithub) && (
+                    <div className="absolute top-3 right-3 z-20 flex items-center gap-1.5">
+                        {hasDistinctWebsite && (
+                            <a
+                                href={project.liveDemo}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/75 hover:bg-black text-white text-[11px] font-medium backdrop-blur-md border border-white/15 transition-colors"
                             >
-                                <span className={`w-1.5 h-1.5 rounded-full ${dotColor}`}></span>
-                                {tech.name}
-                            </span>
-                        );
-                    })}
-                </div>
-
-                {/* Actions */}
-                <div className="flex items-center justify-center md:justify-start gap-4">
-                    {onViewCaseStudy && (
-                        <button
-                            onClick={() => onViewCaseStudy(project)}
-                            className="px-6 py-2.5 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-full font-semibold text-sm hover:scale-105 transition-transform"
-                        >
-                            {lang === 'id' ? 'Detail Proyek' : 'Project Details'}
-                        </button>
-                    )}
-                </div>
-            </div>
-        </div>
-    );
-};
-
-const WebProjectItem = ({ project, index, t, lang, onViewCaseStudy }) => {
-    const isEven = index % 2 === 0;
-
-    return (
-        <div className={`flex flex-col ${isEven ? 'md:flex-row' : 'md:flex-row-reverse'} items-center gap-12 md:gap-20 group`}>
-            {/* Laptop Mockup Side */}
-            <div className="flex-1 w-full max-w-xl md:max-w-none flex justify-center perspective-[2000px] mb-8 md:mb-0">
-                <LaptopMockup project={{ ...project, image: project.image ? getAssetPath(`assets/images/${project.image}`) : null }} />
-            </div>
-
-            {/* Content Side */}
-            <div className="flex-1 text-center md:text-left px-4 md:px-0">
-                <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 mb-4">
-                    <span className="material-symbols-outlined text-[#007AFF] text-3xl">{project.icon}</span>
-                    <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold tracking-widest text-[#86868B] dark:text-gray-400 uppercase border border-gray-200 dark:border-white/10 px-2.5 py-1 rounded-md bg-white dark:bg-[#1A2133] shadow-sm">
-                            {project.year}
-                        </span>
-                        {project.status && (
-                            <span className={`text-[10px] font-extrabold tracking-widest uppercase px-2.5 py-1 rounded-md shadow-sm border ${
-                                project.status.toLowerCase() === 'beta' 
-                                    ? 'bg-orange-50 text-orange-600 border-orange-200' 
-                                    : 'bg-blue-50 text-blue-600 border-blue-200'
-                            }`}>
-                                {project.status}
-                            </span>
+                                <span className="material-symbols-outlined text-[13px]">language</span>
+                                Website
+                            </a>
+                        )}
+                        {hasGithub && (
+                            <a
+                                href={project.github}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/75 hover:bg-black text-white text-[11px] font-medium backdrop-blur-md border border-white/15 transition-colors"
+                            >
+                                <GitHubIcon />
+                                Source
+                            </a>
                         )}
                     </div>
+                )}
+            </div>
+
+            {/* Card Info Body */}
+            <div className="relative z-10 p-5 sm:p-6 flex flex-col flex-1">
+                {/* Title Row + Corner Arrow */}
+                <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                            <h3 className="text-lg sm:text-xl font-bold text-[#1D1D1F] dark:text-white group-hover:text-[#007AFF] dark:group-hover:text-[#47A1FF] transition-colors truncate">
+                                {title}
+                            </h3>
+                            {project.status && (
+                                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-50 dark:bg-[#007AFF]/15 text-[#007AFF] dark:text-[#66B2FF] border border-blue-200/80 dark:border-[#007AFF]/30">
+                                    {project.status}
+                                </span>
+                            )}
+                        </div>
+                        <p className="text-xs font-medium text-[#86868B] dark:text-gray-400 mt-0.5">
+                            {project.year}
+                        </p>
+                    </div>
+
+                    <span
+                        className="w-8 h-8 rounded-full border border-gray-200 dark:border-white/15 flex items-center justify-center text-[#6E6E73] dark:text-gray-300 group-hover:bg-[#1D1D1F] group-hover:text-white group-hover:border-[#1D1D1F] dark:group-hover:bg-white dark:group-hover:text-[#1D1D1F] transition-all duration-200 flex-shrink-0"
+                        aria-hidden="true"
+                    >
+                        <span className="material-symbols-outlined text-[16px] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                            arrow_outward
+                        </span>
+                    </span>
                 </div>
 
-                <div className="flex items-center justify-center md:justify-start gap-3 mb-2">
-                    <h3 className="text-3xl md:text-4xl font-extrabold text-[#1D1D1F] dark:text-white transition-colors duration-300">
-                        {lang === 'id' ? (project.title_id || project.title) : (project.title_en || project.title)}
-                    </h3>
-                </div>
-                <p className="text-[#007AFF] font-semibold text-lg mb-4">{lang === 'id' ? project.subtitle_id : project.subtitle_en}</p>
-                <p className="text-[#86868B] text-base leading-relaxed mb-8 max-w-md mx-auto md:mx-0">
-                    {lang === 'id' ? project.description_id : project.description_en}
+                {/* Description */}
+                <p className="text-sm text-[#6E6E73] dark:text-gray-400 leading-relaxed line-clamp-3 mt-3">
+                    {description}
                 </p>
 
-                {/* Tech Stack */}
-                <div className="flex flex-wrap justify-center md:justify-start gap-2 mb-8">
-                    {project.techStack && project.techStack.map((tech) => {
-                        const dotColor = tech.color ? tech.color.replace('text-', 'bg-') : 'bg-gray-400';
-                        return (
+                {/* Tech Stack Badges */}
+                {project.techStack && project.techStack.length > 0 && (
+                    <div className="mt-auto pt-5 flex flex-wrap gap-1.5">
+                        {project.techStack.map((tech) => (
                             <span
                                 key={tech.name}
-                                className="flex items-center gap-1.5 px-3 py-1 text-[11px] font-bold text-gray-700 bg-gray-50 border border-gray-200 rounded-full shadow-sm"
+                                className="liquid-glass-chip px-2.5 py-1 text-[11px] font-medium rounded-md text-[#1D1D1F] dark:text-gray-200"
                             >
-                                <span className={`w-1.5 h-1.5 rounded-full ${dotColor}`}></span>
                                 {tech.name}
                             </span>
-                        );
-                    })}
-                </div>
-
-                {/* Actions */}
-                <div className="flex items-center justify-center md:justify-start gap-4">
-                    {onViewCaseStudy && (
-                        <button
-                            onClick={() => onViewCaseStudy(project)}
-                            className="px-6 py-2.5 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-full font-semibold text-sm hover:scale-105 transition-transform"
-                        >
-                            {lang === 'id' ? 'Detail Proyek' : 'Project Details'}
-                        </button>
-                    )}
-                    {project.liveDemo && (
-                        <a
-                            href={project.liveDemo}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center gap-2 px-6 py-2.5 bg-[#007AFF] text-white rounded-full font-semibold text-sm hover:scale-105 hover:bg-blue-600 transition-all shadow-lg shadow-blue-500/30"
-                        >
-                            <span className="material-symbols-outlined text-sm">open_in_new</span>
-                            Live Demo
-                        </a>
-                    )}
-                </div>
+                        ))}
+                    </div>
+                )}
             </div>
-        </div>
+        </article>
     );
-};
+}
 
 export default function ProjectsSection({ onViewCaseStudy }) {
     const projects = projectsData;
@@ -306,18 +191,24 @@ export default function ProjectsSection({ onViewCaseStudy }) {
         }
     };
 
-    if (projects.length === 0) return (
-        <div className="py-20 text-center text-red-400">
-            <p>No projects found.</p>
-        </div>
-    );
+    if (projects.length === 0) {
+        return (
+            <div className="py-20 text-center text-red-400">
+                <p>No projects found.</p>
+            </div>
+        );
+    }
+
+    const visibleMobileProjects = showAllMobile ? projects : projects.slice(0, 4);
 
     return (
-        <section id="projects" className="py-12 md:py-20 px-6 relative z-10" >
-            <div className="max-w-6xl mx-auto">
+        <section id="projects" className="py-12 md:py-20 px-6 relative z-10">
+            <div className="max-w-5xl mx-auto">
                 {/* Header */}
-                <div className="text-center mb-10 md:mb-14">
-                    <span className="text-[#007AFF] text-xs font-bold tracking-[0.2em] uppercase">{t.projects.tagline}</span>
+                <div className="text-center mb-10 md:mb-12">
+                    <span className="text-[#007AFF] text-xs font-bold tracking-[0.2em] uppercase">
+                        {t.projects.tagline}
+                    </span>
                     <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-[#1D1D1F] dark:text-white mt-2 transition-colors duration-300">
                         {t.projects.heading}
                     </h2>
@@ -327,34 +218,48 @@ export default function ProjectsSection({ onViewCaseStudy }) {
                 </div>
 
                 {/* Filter Tabs */}
-                <div className="flex justify-center items-center gap-3 mb-12 md:mb-20">
-                    <button 
+                <div className="flex justify-center items-center gap-3 mb-10 md:mb-12">
+                    <button
                         onClick={() => changeTab('phone')}
-                        className={`flex items-center gap-2 px-5 py-2.5 rounded-md font-bold text-sm transition-all duration-300 ${activeTab === 'phone' ? 'bg-[#007AFF] text-white' : 'bg-gray-100 dark:bg-white/5 text-[#86868B] hover:bg-gray-200 dark:hover:bg-white/10'}`}
+                        className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-sm transition-all duration-300 cursor-pointer ${
+                            activeTab === 'phone'
+                                ? 'bg-[#007AFF] text-white shadow-md shadow-blue-500/25'
+                                : 'liquid-glass-chip text-[#6E6E73] dark:text-gray-200'
+                        }`}
                     >
                         <span className="material-symbols-outlined text-lg">smartphone</span>
                         Mobile
                     </button>
-                    <button 
+                    <button
                         onClick={() => changeTab('laptop')}
-                        className={`flex items-center gap-2 px-5 py-2.5 rounded-md font-bold text-sm transition-all duration-300 ${activeTab === 'laptop' ? 'bg-[#007AFF] text-white' : 'bg-gray-100 dark:bg-white/5 text-[#86868B] hover:bg-gray-200 dark:hover:bg-white/10'}`}
+                        className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-sm transition-all duration-300 cursor-pointer ${
+                            activeTab === 'laptop'
+                                ? 'bg-[#007AFF] text-white shadow-md shadow-blue-500/25'
+                                : 'liquid-glass-chip text-[#6E6E73] dark:text-gray-200'
+                        }`}
                     >
                         <span className="material-symbols-outlined text-lg">laptop_mac</span>
                         Web
                     </button>
                 </div>
 
-                {/* Projects Content */}
+                {/* Projects Grid (2 Columns) */}
                 {activeTab === 'phone' ? (
                     <div>
-                        <div className="space-y-16 md:space-y-32">
-                            {(showAllMobile ? projects : projects.slice(0, 2)).map((project, index) => (
-                                <ProjectItem key={project.id} project={project} index={index} t={t} lang={lang} onViewCaseStudy={onViewCaseStudy} />
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            {visibleMobileProjects.map((project) => (
+                                <ProjectCard
+                                    key={project.id}
+                                    project={project}
+                                    type="mobile"
+                                    lang={lang}
+                                    onViewCaseStudy={onViewCaseStudy}
+                                />
                             ))}
                         </div>
 
-                        {projects.length > 2 && (
-                            <div className="flex justify-center pt-12 md:pt-20">
+                        {projects.length > 4 && (
+                            <div className="flex justify-center pt-10 md:pt-12">
                                 <button
                                     onClick={() => {
                                         if (showAllMobile) {
@@ -365,41 +270,45 @@ export default function ProjectsSection({ onViewCaseStudy }) {
                                             setShowAllMobile(true);
                                         }
                                     }}
-                                    className="group px-7 py-3.5 bg-white dark:bg-white/10 hover:bg-gray-100 dark:hover:bg-white/15 text-[#1D1D1F] dark:text-white rounded-full border border-gray-200 dark:border-white/15 font-bold text-sm tracking-wide transition-all duration-300 shadow-md hover:shadow-lg flex items-center gap-2.5 active:scale-[0.98] cursor-pointer"
+                                    className="group liquid-glass-chip px-7 py-3 text-[#1D1D1F] dark:text-white rounded-full font-bold text-sm tracking-wide flex items-center gap-2 active:scale-[0.98] cursor-pointer"
                                 >
-                                    <span>
-                                        {showAllMobile
-                                            ? t.projects.showLess
-                                            : t.projects.viewMore}
-                                    </span>
-                                    <span className={`material-symbols-outlined text-[20px] text-[#007AFF] transition-transform duration-300 ${showAllMobile ? 'rotate-180' : 'group-hover:translate-y-0.5'}`}>
+                                    <span>{showAllMobile ? t.projects.showLess : t.projects.viewMore}</span>
+                                    <span
+                                        className={`material-symbols-outlined text-[20px] text-[#007AFF] transition-transform duration-300 ${
+                                            showAllMobile ? 'rotate-180' : 'group-hover:translate-y-0.5'
+                                        }`}
+                                    >
                                         expand_more
                                     </span>
                                 </button>
                             </div>
                         )}
                     </div>
+                ) : webProjectsData.length > 0 ? (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {webProjectsData.map((project) => (
+                            <ProjectCard
+                                key={project.id}
+                                project={project}
+                                type="web"
+                                lang={lang}
+                                onViewCaseStudy={onViewCaseStudy}
+                            />
+                        ))}
+                    </div>
                 ) : (
-                    <div className="space-y-16 md:space-y-32">
-                        {webProjectsData.length > 0 ? (
-                            webProjectsData.map((project, index) => (
-                                <WebProjectItem key={project.id} project={project} index={index} t={t} lang={lang} onViewCaseStudy={onViewCaseStudy} />
-                            ))
-                        ) : (
-                            <div className="py-20 text-center animate-fade-in">
-                                <div className="w-24 h-24 mx-auto mb-6 bg-[#007AFF]/10 rounded-full flex items-center justify-center">
-                                    <span className="material-symbols-outlined text-4xl text-[#007AFF]">construction</span>
-                                </div>
-                                <h3 className="text-2xl font-bold text-[#1D1D1F] dark:text-white mb-3">
-                                    {lang === 'id' ? 'Pengembangan Web Sedang Disiapkan' : 'Web Development Projects Coming Soon'}
-                                </h3>
-                                <p className="text-[#86868B] max-w-lg mx-auto">
-                                    {lang === 'id' 
-                                        ? 'Saat ini, portofolio pengembangan web sedang dalam tahap penyempurnaan untuk menampilkan karya terbaik saya secara profesional. Silakan kembali lagi nanti untuk melihat pembaruannya.' 
-                                        : 'My web development portfolio is currently being refined to showcase my best work professionally. Please check back later for updates.'}
-                                </p>
-                            </div>
-                        )}
+                    <div className="py-20 text-center">
+                        <div className="w-20 h-20 mx-auto mb-5 bg-[#007AFF]/10 rounded-full flex items-center justify-center">
+                            <span className="material-symbols-outlined text-4xl text-[#007AFF]">construction</span>
+                        </div>
+                        <h3 className="text-2xl font-bold text-[#1D1D1F] dark:text-white mb-2">
+                            {lang === 'id' ? 'Pengembangan Web Sedang Disiapkan' : 'Web Development Projects Coming Soon'}
+                        </h3>
+                        <p className="text-[#86868B] max-w-lg mx-auto text-sm">
+                            {lang === 'id'
+                                ? 'Saat ini, portofolio pengembangan web sedang dalam tahap penyempurnaan.'
+                                : 'My web development portfolio is currently being refined.'}
+                        </p>
                     </div>
                 )}
             </div>

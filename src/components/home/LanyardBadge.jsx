@@ -29,9 +29,11 @@ export default function LanyardBadge({ profile }) {
     // Dynamic light reflection gloss based on movement
     const glossOpacity = useTransform(y, [-50, 150], [0, 0.4]);
 
-    const AndroidIcon = () => (
-        <svg className="w-6 h-6 opacity-90" viewBox="0 0 24 24" fill="#3DDC84">
-            <path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0004.5511-.4482.9997-.9993.9997zm-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0004.5511-.4482.9997-.9993.9997zm11.4045-6.02l1.9973-3.4592c.1158-.2018.0468-.4583-.1554-.5745-.203-.1165-.4583-.0464-.5745.1554l-2.0299 3.5152c-1.4283-.6557-3.0374-1.0205-4.7335-1.0205s-3.3052.3648-4.7335 1.0205l-2.0299-3.5152c-.1161-.2022-.3715-.2716-.5745-.1554-.2026.1158-.2716.3723-.1554.5745l1.9973 3.4592c-2.909 1.5898-4.8876 4.5445-5.2646 8.0435h21.521c-.3771-3.499-2.3556-6.4537-5.2645-8.0435z"/>
+    const FullstackIcon = () => (
+        <svg className="w-6 h-6 opacity-90" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2" fill="rgba(56, 189, 248, 0.25)" />
+            <polyline points="2 12 12 17 22 12" />
+            <polyline points="2 17 12 22 22 17" />
         </svg>
     );
 
@@ -70,7 +72,7 @@ export default function LanyardBadge({ profile }) {
                     {/* Icons spaced out inside the strap */}
                     <div className="absolute inset-0 flex flex-col items-center justify-end pb-8 gap-12 opacity-80">
                         {Array.from({ length: 10 }).map((_, i) => (
-                            <AndroidIcon key={i} />
+                            <FullstackIcon key={i} />
                         ))}
                     </div>
                 </motion.div>

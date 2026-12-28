@@ -234,9 +234,9 @@ export default function HomePage({ onOpenCV }) {
         {/* About Me Section */}
         <section id="about" className="w-full max-w-7xl mx-auto py-12 md:py-24 px-6 relative z-10">
             {/* The outer card has overflow-hidden so the lanyard looks like it's attached to the top edge of this card */}
-            <div className="relative rounded-3xl bg-white/70 dark:bg-[#0B1121]/70 backdrop-blur-2xl border border-gray-200 dark:border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.05)] overflow-hidden">
+            <div className="liquid-glass-panel rounded-3xl overflow-hidden">
                 {/* Inner Card */}
-                <div className="flex flex-col md:flex-row gap-10 md:gap-12 p-8 md:p-14">
+                <div className="relative z-10 flex flex-col md:flex-row gap-10 md:gap-12 p-8 md:p-14">
                     
                     {/* Left Col (Text & Stats) */}
                     <div className="flex-1 flex flex-col justify-center space-y-8 z-20 order-2 md:order-1">

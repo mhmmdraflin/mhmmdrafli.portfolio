@@ -137,18 +137,15 @@ function TimelineItem({ item, onClick, t, lang }) {
         <div onClick={() => onClick(item)} className="group timeline-item relative flex flex-col md:flex-row gap-3 md:gap-8 mb-8 md:mb-6 pl-8 md:pl-0">
 
             <div className="md:w-28 md:text-right pt-2 md:pt-4 flex-shrink-0">
-                <span className={`inline-block py-1 px-3 rounded-full border shadow-sm text-[10px] md:text-xs font-semibold font-mono transition-all duration-300 ${item.is_current
-                    ? 'bg-[#007AFF]/10 dark:bg-[#007AFF]/20 border-[#007AFF]/35 dark:border-[#47A1FF]/40 text-[#007AFF] dark:text-[#66B2FF] shadow-blue-500/10'
-                    : (item.periodStyle || 'bg-white dark:bg-[#1A1A24] border-gray-200/80 dark:border-white/10 text-[#86868B] dark:text-white group-hover:bg-[#007AFF]/5 dark:group-hover:bg-[#007AFF]/20 group-hover:border-[#007AFF]/20 group-hover:text-[#007AFF] dark:group-hover:text-white')
+                <span className={`inline-block py-1 px-3 rounded-full border backdrop-blur-md text-[10px] md:text-xs font-semibold font-mono transition-all duration-300 ${item.is_current
+                    ? 'bg-[#007AFF]/15 dark:bg-[#007AFF]/20 border-[#007AFF]/40 dark:border-sky-400/40 text-[#007AFF] dark:text-sky-300 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_6px_16px_-6px_rgba(0,122,255,0.35)]'
+                    : (item.periodStyle || 'bg-white/40 dark:bg-white/[0.07] border-white/70 dark:border-white/15 text-[#6E6E73] dark:text-white/85 shadow-[inset_0_1px_1px_rgba(255,255,255,0.65)] dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)] group-hover:bg-[#007AFF]/10 dark:group-hover:bg-[#007AFF]/20 group-hover:border-[#007AFF]/30 group-hover:text-[#007AFF] dark:group-hover:text-white')
                 }`}>
                     {lang === 'id' ? item.period_id : item.period_en}
                 </span>
             </div>
 
-            <div className={`flex-1 timeline-card rounded-2xl p-4 md:p-5 hover:shadow-md active:scale-[0.98] active:bg-blue-50/30 dark:active:bg-blue-900/30 transition-all duration-200 cursor-pointer border ${item.is_current
-                ? 'border-[#007AFF]/25 dark:border-[#47A1FF]/30 bg-gradient-to-br from-blue-50/50 via-white/70 to-emerald-50/30 dark:from-[#007AFF]/10 dark:via-white/5 dark:to-emerald-500/10 shadow-sm'
-                : 'border-gray-100/50 dark:border-white/10 bg-white/50 dark:bg-white/5 md:bg-transparent md:dark:bg-transparent md:border-transparent md:dark:border-transparent'
-            }`}>
+            <div className={`flex-1 timeline-card rounded-2xl p-4 md:p-5 active:scale-[0.98] cursor-pointer ${item.is_current ? 'timeline-card-active' : ''}`}>
                 <div className="flex items-start gap-3 md:gap-4">
                     {/* Logo */}
                     {logoSrc && (
@@ -262,8 +259,8 @@ export default function JourneySection() {
                     </p>
                 </div>
 
-                {/* Timeline */}
-                <div className="glass-card rounded-3xl p-6 md:p-10 relative bg-white/50 dark:bg-[#0B1121]/30 transition-colors duration-300 border-white/50 dark:border-white/10">
+                {/* Timeline — Liquid Glass Container */}
+                <div className="glass-card rounded-3xl p-6 md:p-10 relative bg-white/25 dark:bg-[#0A1228]/25 backdrop-blur-xl transition-colors duration-300 border border-white/60 dark:border-white/12 shadow-[inset_0_1px_1px_rgba(255,255,255,0.85),0_20px_50px_-20px_rgba(0,40,90,0.2)] dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),0_24px_60px_-20px_rgba(0,0,0,0.7)]">
                     <div className="absolute left-[23px] md:left-[27px] top-16 bottom-16 w-[2px] bg-gradient-to-b from-black/5 dark:from-white/5 via-[#1D1D1F]/20 dark:via-white/20 to-black/5 dark:to-white/5 rounded-full"></div>
 
                     <TimelineSection title={t.journey.education} items={education} onItemClick={handleItemClick} t={t} lang={lang} />

@@ -74,7 +74,7 @@ function CertificateCard({ certificate, onSelect, lang }) {
                 onTouchStart={() => setIsHovering(true)}
                 onTouchMove={handleTouchMove}
                 onTouchEnd={handleTouchEnd}
-                className="relative w-full bg-white dark:!bg-white/10 rounded-md p-3 shadow-xl hover:shadow-2xl transition-all duration-300 ease-out transform-gpu group border border-[#007AFF]/10 dark:!border-white/20 active:scale-[0.98] flex flex-col justify-between"
+                className="liquid-glass-panel relative w-full rounded-2xl p-3 hover:shadow-2xl transition-all duration-300 ease-out transform-gpu group active:scale-[0.98] flex flex-col justify-between"
                 style={{
                     transform: `perspective(1000px) rotateX(${rotate.x}deg) rotateY(${rotate.y}deg) scale3d(1, 1, 1)`,
                 }}
@@ -192,7 +192,7 @@ export default function CertificatesSection() {
                 </div>
 
                 {/* 3D Certificate Cards Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 items-stretch">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
                     {certificatesData.map((cert) => (
                         <CertificateCard
                             key={cert.id}
@@ -203,33 +203,56 @@ export default function CertificatesSection() {
                     ))}
                 </div>
 
-                {/* Smaller Competency Certificates Section */}
-                <div className="mt-24 text-center">
-                    <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-[#1D1D1F] dark:text-white mb-2">
-                        {t.certificates.competencyHeading}
-                    </h3>
-                    <p className="text-[#86868B] text-sm max-w-lg mx-auto mb-10 font-medium">
-                        {t.certificates.competencySubtitle}
-                    </p>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 md:gap-6">
-                        {dicodingCertificates.map((cert) => (
-                            <a 
-                                key={cert.id} 
-                                href={cert.credential_url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="bg-white dark:bg-white/5 border border-gray-100 dark:border-white/10 rounded-md p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col items-center justify-center text-center group cursor-pointer"
-                            >
-                                <div className="w-12 h-12 rounded-full bg-[#0F172A]/[0.03] dark:bg-black/20 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300">
-                                    <span className="material-symbols-outlined text-[#007AFF] text-2xl">workspace_premium</span>
+                {/* Unified Competency Certificates Card — Liquid Glass */}
+                <div className="mt-16">
+                    <div className="liquid-glass-panel rounded-3xl p-6 sm:p-8">
+                        <div className="relative z-10">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-gray-200/50 dark:border-white/10">
+                            <div className="flex items-center gap-3.5 text-left">
+                                <div className="w-11 h-11 rounded-2xl bg-[#007AFF]/10 dark:bg-[#007AFF]/20 flex items-center justify-center flex-shrink-0">
+                                    <span className="material-symbols-outlined text-[#007AFF] dark:text-[#47A1FF] text-2xl">workspace_premium</span>
                                 </div>
-                                <h4 className="text-sm font-bold text-[#1D1D1F] dark:text-white line-clamp-2 mb-1" title={lang === 'id' ? cert.title_id : cert.title_en}>
-                                    {lang === 'id' ? cert.title_id : cert.title_en}
-                                </h4>
-                                <p className="text-xs text-[#86868B] font-medium">{cert.issuer}</p>
-                                <p className="text-[10px] text-[#007AFF] mt-2 opacity-0 group-hover:opacity-100 transition-opacity">Verifikasi ↗</p>
-                            </a>
-                        ))}
+                                <div>
+                                    <h3 className="text-xl md:text-2xl font-bold tracking-tight text-[#1D1D1F] dark:text-white">
+                                        {t.certificates.competencyHeading}
+                                    </h3>
+                                    <p className="text-[#86868B] text-xs md:text-sm font-medium mt-0.5">
+                                        {t.certificates.competencySubtitle}
+                                    </p>
+                                </div>
+                            </div>
+                            <span className="self-start sm:self-center text-xs font-semibold px-3 py-1 rounded-full bg-[#007AFF]/10 dark:bg-[#007AFF]/20 text-[#007AFF] dark:text-[#66B2FF] border border-[#007AFF]/20 flex-shrink-0">
+                                {dicodingCertificates.length} {lang === 'id' ? 'Sertifikat' : 'Certificates'} · Dicoding
+                            </span>
+                        </div>
+
+                        <div className="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                            {dicodingCertificates.map((cert) => (
+                                <a
+                                    key={cert.id}
+                                    href={cert.credential_url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="liquid-glass-chip flex items-center justify-between gap-3 px-4 py-3 rounded-xl group text-left"
+                                >
+                                    <div className="min-w-0 flex-1">
+                                        <h4
+                                            className="text-[13px] font-semibold text-[#1D1D1F] dark:text-white group-hover:text-[#007AFF] dark:group-hover:text-[#47A1FF] transition-colors truncate"
+                                            title={lang === 'id' ? cert.title_id : cert.title_en}
+                                        >
+                                            {lang === 'id' ? cert.title_id : cert.title_en}
+                                        </h4>
+                                        <p className="text-[11px] text-[#86868B] dark:text-gray-400 font-medium mt-0.5">
+                                            {cert.issuer} · {cert.date}
+                                        </p>
+                                    </div>
+                                    <span className="material-symbols-outlined text-[16px] text-[#86868B] group-hover:text-[#007AFF] dark:group-hover:text-[#47A1FF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0">
+                                        arrow_outward
+                                    </span>
+                                </a>
+                            ))}
+                        </div>
+                        </div>
                     </div>
                 </div>
             </div>
