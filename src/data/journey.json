@@ -65,56 +65,68 @@
         {
             "id": 4,
             "type": "experience",
-            "title_en": "Laboratory Teaching Assistant Advanced Database",
-            "title_id": "Asisten Praktikum Basis Data Lanjut",
+            "title_en": "Laboratory Teaching Assistant",
+            "title_id": "Asisten Praktikum Laboratorium",
             "organization": "UBHINUS dh.STIKI",
-            "period_en": "Aug 2025 — Jan 2026",
-            "period_id": "Agu 2025 — Jan 2026",
+            "association_en": "Part-time · 1 yr 5 mos · Malang, East Java (On-site)",
+            "association_id": "Paruh Waktu · 1 thn 5 bln · Malang, Jawa Timur (On-site)",
+            "period_en": "Sep 2024 — Jan 2026",
+            "period_id": "Sep 2024 — Jan 2026",
             "is_current": false,
-            "description_en": "• Guided 15 Advanced Database practicum students in writing complex SQL queries (CTE and Window Functions) to manage large-scale data.\n• Mentored students in implementing database performance optimization best practices to ensure faster and more efficient queries.",
-            "description_id": "• Mendampingi 15 mahasiswa praktikum Basis Data Lanjut dalam menulis query SQL kompleks (CTE dan Window Functions) untuk mengelola data berskala besar.\n• Membimbing mahasiswa menerapkan best practices optimasi performa database agar query berjalan lebih cepat dan efisien.",
+            "description_en": "Mentored 45+ practicum students across 3 consecutive semesters in Advanced Database (SQL), Advanced Web Programming (Laravel & Livewire), and Web Programming I (HTML, CSS, PHP).",
+            "description_id": "Mendampingi 45+ mahasiswa praktikum selama 3 semester berturut-turut pada mata kuliah Basis Data Lanjut (SQL), Pemrograman Web Lanjut (Laravel & Livewire), dan Pemrograman Web I (HTML, CSS, PHP).",
             "logo_url": "ubhinus-dh-stiki-logo.jpg",
             "tags": [
                 "Database",
-                "Teaching",
-                "Part-time"
-            ]
-        },
-        {
-            "id": 5,
-            "type": "experience",
-            "title_en": "Laboratory Teaching Assistant Advanced Web Programming",
-            "title_id": "Asisten Praktikum Pemrograman Web Lanjut",
-            "organization": "UBHINUS dh.STIKI",
-            "period_en": "Mar 2025 — Jul 2025",
-            "period_id": "Mar 2025 — Jul 2025",
-            "is_current": false,
-            "description_en": "• Intensively mentored 4 associate degree (D3) students on transactional web application projects using Laravel and Livewire.\n• Trained students in creating dynamic components and backend integration to build functional, stable, and scalable systems.",
-            "description_id": "• Membimbing 4 mahasiswa D3 secara intensif dalam proyek aplikasi web transaksional menggunakan Laravel dan Livewire.\n• Melatih pembuatan komponen dinamis dan integrasi backend hingga mahasiswa mampu merancang sistem yang fungsional, stabil, dan scalable.",
-            "logo_url": "ubhinus-dh-stiki-logo.jpg",
-            "tags": [
                 "Laravel",
                 "Livewire",
-                "Web Development"
-            ]
-        },
-        {
-            "id": 6,
-            "type": "experience",
-            "title_en": "Laboratory Teaching Assistant Web Programming",
-            "title_id": "Asisten Praktikum Pemrograman Web",
-            "organization": "UBHINUS dh.STIKI",
-            "period_en": "Sep 2024 — Feb 2025",
-            "period_id": "Sep 2024 — Feb 2025",
-            "is_current": false,
-            "description_en": "• Facilitated 26 students in Web Programming I practicum sessions by teaching fundamentals of HTML, CSS, and PHP.\n• Mentored students in independently designing and building functional basic web pages.",
-            "description_id": "• Memfasilitasi 26 mahasiswa pada sesi praktikum Pemrograman Web I dengan mengajarkan fundamental HTML, CSS, dan PHP.\n• Membimbing mahasiswa merancang dan membangun halaman website dasar yang fungsional secara mandiri.",
-            "logo_url": "ubhinus-dh-stiki-logo.jpg",
-            "tags": [
+                "PHP",
                 "HTML",
                 "CSS",
-                "PHP",
                 "Teaching"
+            ],
+            "roles": [
+                {
+                    "title_en": "Laboratory Teaching Assistant Advanced Database",
+                    "title_id": "Asisten Praktikum Basis Data Lanjut",
+                    "period_en": "Aug 2025 — Jan 2026 · 6 mos",
+                    "period_id": "Agu 2025 — Jan 2026 · 6 bln",
+                    "description_en": "• Guided 15 Advanced Database practicum students in writing complex SQL queries (CTE and Window Functions) to manage large-scale data.\n• Mentored students in implementing database performance optimization best practices to ensure faster and more efficient queries.",
+                    "description_id": "• Mendampingi 15 mahasiswa praktikum Basis Data Lanjut dalam menulis query SQL kompleks (CTE dan Window Functions) untuk mengelola data berskala besar.\n• Membimbing mahasiswa menerapkan best practices optimasi performa database agar query berjalan lebih cepat dan efisien.",
+                    "tags": [
+                        "Database",
+                        "SQL",
+                        "Teaching",
+                        "Part-time"
+                    ]
+                },
+                {
+                    "title_en": "Laboratory Teaching Assistant Advanced Web Programming",
+                    "title_id": "Asisten Praktikum Pemrograman Web Lanjut",
+                    "period_en": "Mar 2025 — Jul 2025 · 5 mos",
+                    "period_id": "Mar 2025 — Jul 2025 · 5 bln",
+                    "description_en": "• Intensively mentored 4 associate degree (D3) students on transactional web application projects using Laravel and Livewire.\n• Trained students in creating dynamic components and backend integration to build functional, stable, and scalable systems.",
+                    "description_id": "• Membimbing 4 mahasiswa D3 secara intensif dalam proyek aplikasi web transaksional menggunakan Laravel dan Livewire.\n• Melatih pembuatan komponen dinamis dan integrasi backend hingga mahasiswa mampu merancang sistem yang fungsional, stabil, dan scalable.",
+                    "tags": [
+                        "Laravel",
+                        "Livewire",
+                        "Web Development"
+                    ]
+                },
+                {
+                    "title_en": "Laboratory Teaching Assistant Web Programming",
+                    "title_id": "Asisten Praktikum Pemrograman Web",
+                    "period_en": "Sep 2024 — Feb 2025 · 6 mos",
+                    "period_id": "Sep 2024 — Feb 2025 · 6 bln",
+                    "description_en": "• Facilitated 26 students in Web Programming I practicum sessions by teaching fundamentals of HTML, CSS, and PHP.\n• Mentored students in independently designing and building functional basic web pages.",
+                    "description_id": "• Memfasilitasi 26 mahasiswa pada sesi praktikum Pemrograman Web I dengan mengajarkan fundamental HTML, CSS, dan PHP.\n• Membimbing mahasiswa merancang dan membangun halaman website dasar yang fungsional secara mandiri.",
+                    "tags": [
+                        "HTML",
+                        "CSS",
+                        "PHP",
+                        "Teaching"
+                    ]
+                }
             ]
         },
         {

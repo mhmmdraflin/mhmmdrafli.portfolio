@@ -5,7 +5,7 @@ import { LanguageSwitcher, ThemeToggle } from './Header';
 
 // Shared smooth Apple-like easing & one-shot viewport (animates on scroll down, stays visible on scroll up)
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1];
-const VIEWPORT_ONCE = { once: true, amount: 0.15 };
+const VIEWPORT_ONCE = { once: true, amount: 0.08 };
 
 const fadeUpVariants = {
     hidden: { opacity: 0, y: 32 },
@@ -90,15 +90,25 @@ export default function ProjectDetail({ onBack, project }) {
 
     return (
         <MotionConfig reducedMotion="user">
-            <div className="bg-[#FAFAFC] dark:bg-[#0B1121] text-[#1D1D1F] dark:text-[#F5F5F7] font-display antialiased min-h-screen selection:bg-[#007AFF]/20 selection:text-[#007AFF] relative z-10">
-                {/* Navigation */}
-                <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-[#0B1121]/80 backdrop-blur-xl border-b border-gray-200/50 dark:border-white/10 shadow-sm transition-all duration-300">
+            <div className="bg-transparent text-[#1D1D1F] dark:text-[#F5F5F7] font-display antialiased min-h-screen selection:bg-[#007AFF]/20 selection:text-[#007AFF] relative z-10">
+                {/* Ambient Hero Glow Accent */}
+                <div
+                    className="pointer-events-none fixed inset-x-0 top-0 h-[420px] z-0 opacity-60 dark:opacity-50"
+                    style={{
+                        background:
+                            'radial-gradient(ellipse 60% 55% at 50% 0%, rgba(0, 122, 255, 0.16) 0%, rgba(56, 189, 248, 0.05) 50%, transparent 100%)',
+                    }}
+                    aria-hidden="true"
+                />
+
+                {/* Navigation — Liquid Glass */}
+                <nav className="fixed top-0 left-0 right-0 z-50 bg-white/45 dark:bg-[#0A1228]/45 backdrop-blur-xl border-b border-white/50 dark:border-white/12 shadow-[inset_0_1px_1px_rgba(255,255,255,0.6),0_8px_32px_-12px_rgba(0,40,90,0.2)] dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.18),0_8px_32px_-12px_rgba(0,0,0,0.6)] transition-all duration-300">
                     <div className="max-w-6xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between">
                         <button
                             onClick={onBack}
-                            className="group flex items-center gap-2 text-sm font-semibold text-[#1D1D1F] dark:text-gray-200 hover:text-[#007AFF] dark:hover:text-[#007AFF] transition-colors cursor-pointer"
+                            className="liquid-glass-chip group flex items-center gap-2 px-3.5 py-1.5 rounded-full text-sm font-semibold text-[#1D1D1F] dark:text-gray-100 hover:text-[#007AFF] dark:hover:text-sky-300 cursor-pointer"
                         >
-                            <span className="material-symbols-outlined text-xl group-hover:-translate-x-1.5 transition-transform ease-out duration-300">arrow_back_ios_new</span>
+                            <span className="material-symbols-outlined text-lg group-hover:-translate-x-1 transition-transform ease-out duration-300">arrow_back_ios_new</span>
                             <span>{lang === 'id' ? 'Kembali' : 'Back'}</span>
                         </button>
                         <span className="text-sm font-bold tracking-wide text-[#1D1D1F] dark:text-white opacity-0 md:opacity-100 transition-opacity hidden sm:block">{title}</span>
@@ -139,7 +149,7 @@ export default function ProjectDetail({ onBack, project }) {
                                             </span>
                                         )}
                                     </div>
-                                    <span className="px-4 py-1.5 rounded-full bg-white dark:bg-[#1A2133] text-[#86868B] dark:text-gray-400 text-xs font-bold tracking-wider uppercase border border-gray-200 dark:border-white/10 shadow-sm transition-transform hover:scale-105 duration-300">
+                                    <span className="liquid-glass-chip px-4 py-1.5 rounded-full text-[#6E6E73] dark:text-gray-300 text-xs font-bold tracking-wider uppercase transition-transform hover:scale-105 duration-300">
                                         {project?.year || '2025'}
                                     </span>
                                 </motion.div>
@@ -185,9 +195,6 @@ export default function ProjectDetail({ onBack, project }) {
 
                                         <div className="-mx-6 px-6 lg:mx-0 lg:px-0">
                                             <motion.div
-                                                initial="hidden"
-                                                whileInView="visible"
-                                                viewport={VIEWPORT_ONCE}
                                                 variants={staggerContainer}
                                                 className="flex gap-8 overflow-x-auto custom-scrollbar snap-x snap-mandatory pb-12 pt-4 items-center"
                                             >
@@ -268,9 +275,6 @@ export default function ProjectDetail({ onBack, project }) {
                                 </div>
                                 <div className="relative -mx-6 px-6 lg:mx-0 lg:px-0">
                                     <motion.div
-                                        initial="hidden"
-                                        whileInView="visible"
-                                        viewport={VIEWPORT_ONCE}
                                         variants={staggerContainer}
                                         className="flex gap-8 overflow-x-auto custom-scrollbar snap-x snap-mandatory pb-12 pt-4 items-center"
                                     >
@@ -302,7 +306,7 @@ export default function ProjectDetail({ onBack, project }) {
                                         whileInView={{ opacity: 1, x: 0, y: 0 }}
                                         viewport={VIEWPORT_ONCE}
                                         transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-                                        className="bg-white dark:bg-[#1A2133] p-8 lg:p-12 rounded-[2.5rem] border border-gray-100 dark:border-white/5 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_48px_-12px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_12px_48px_-12px_rgba(255,255,255,0.02)] transition-shadow duration-300 flex flex-col gap-5 relative overflow-hidden group"
+                                        className="liquid-glass-panel p-8 lg:p-12 rounded-[2.5rem] flex flex-col gap-5 group"
                                     >
                                         <div className="absolute top-0 right-0 w-32 h-32 bg-red-50 dark:bg-red-500/10 rounded-bl-full -mr-16 -mt-16 transition-transform duration-500 group-hover:scale-150 ease-out"></div>
                                         <div className="flex items-center gap-4 mb-2 relative z-10">
@@ -324,7 +328,7 @@ export default function ProjectDetail({ onBack, project }) {
                                         whileInView={{ opacity: 1, x: 0, y: 0 }}
                                         viewport={VIEWPORT_ONCE}
                                         transition={{ duration: 0.65, delay: 0.08, ease: EASE_OUT_EXPO }}
-                                        className="bg-white dark:bg-[#1A2133] p-8 lg:p-12 rounded-[2.5rem] border border-gray-100 dark:border-white/5 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_48px_-12px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_12px_48px_-12px_rgba(255,255,255,0.02)] transition-shadow duration-300 flex flex-col gap-5 relative overflow-hidden group"
+                                        className="liquid-glass-panel p-8 lg:p-12 rounded-[2.5rem] flex flex-col gap-5 group"
                                     >
                                         <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-50 dark:bg-emerald-500/10 rounded-bl-full -mr-16 -mt-16 transition-transform duration-500 group-hover:scale-150 ease-out"></div>
                                         <div className="flex items-center gap-4 mb-2 relative z-10">
@@ -348,18 +352,15 @@ export default function ProjectDetail({ onBack, project }) {
                                 whileInView="visible"
                                 viewport={VIEWPORT_ONCE}
                                 variants={fadeUpVariants}
-                                className="bg-white dark:bg-[#1A2133] p-8 lg:p-12 rounded-[2.5rem] border border-gray-100 dark:border-white/5 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.05)]"
+                                className="liquid-glass-panel p-8 lg:p-12 rounded-[2.5rem]"
                             >
-                                <div className="flex flex-col items-center text-center mb-10">
+                                <div className="relative z-10 flex flex-col items-center text-center mb-10">
                                     <h3 className="text-sm font-extrabold tracking-widest text-[#86868B] uppercase mb-3">Core Features</h3>
                                     <h4 className="text-3xl font-bold text-[#1D1D1F] dark:text-white">What makes it smart</h4>
                                 </div>
                                 <motion.div
-                                    initial="hidden"
-                                    whileInView="visible"
-                                    viewport={VIEWPORT_ONCE}
                                     variants={staggerContainer}
-                                    className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
+                                    className="relative z-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"
                                 >
                                     {features.map((feature, i) => {
                                         const currentName = lang === 'id' ? feature.name_id : feature.name_en;
@@ -369,7 +370,7 @@ export default function ProjectDetail({ onBack, project }) {
                                             <motion.div
                                                 key={i}
                                                 variants={staggerItem}
-                                                className="flex flex-col items-center text-center p-6 rounded-3xl bg-[#FAFAFC] dark:bg-[#111827] border border-gray-100 dark:border-white/5 hover:border-blue-100 dark:hover:border-blue-500/30 hover:bg-blue-50/50 dark:hover:bg-blue-500/10 transition-colors group relative"
+                                                className="liquid-glass-chip flex flex-col items-center text-center p-6 rounded-3xl group relative"
                                             >
                                                 {isRoadmap && (
                                                     <span className="absolute top-3 right-3 px-2 py-0.5 bg-gray-200 dark:bg-white/10 text-gray-500 dark:text-gray-400 text-[10px] font-bold rounded-full uppercase tracking-wider">
@@ -394,13 +395,13 @@ export default function ProjectDetail({ onBack, project }) {
                             {/* My Role */}
                             {roleTitle && (
                                 <motion.div
-                                    initial={{ opacity: 0, y: 32 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
+                                    initial="hidden"
+                                    whileInView="visible"
                                     viewport={VIEWPORT_ONCE}
-                                    transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-                                    className="lg:col-span-7 bg-white dark:bg-[#1A2133] p-8 lg:p-12 rounded-[2.5rem] border border-gray-100 dark:border-white/5 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.05)] flex flex-col justify-start group"
+                                    variants={fadeUpVariants}
+                                    className="lg:col-span-7 liquid-glass-panel p-8 lg:p-12 rounded-[2.5rem] flex flex-col justify-start group"
                                 >
-                                    <div>
+                                    <div className="relative z-10">
                                         <div className="flex items-center gap-4 mb-8">
                                             <div className="p-3 rounded-2xl bg-purple-50 dark:bg-purple-500/10 text-purple-500 shadow-inner group-hover:scale-110 transition-transform duration-300">
                                                 <span className="material-symbols-outlined text-2xl">person</span>
@@ -414,11 +415,8 @@ export default function ProjectDetail({ onBack, project }) {
                                     </div>
                                     {responsibilities && responsibilities.length > 0 && (
                                         <motion.ul
-                                            initial="hidden"
-                                            whileInView="visible"
-                                            viewport={VIEWPORT_ONCE}
                                             variants={staggerContainer}
-                                            className="flex flex-col gap-4"
+                                            className="relative z-10 flex flex-col gap-4"
                                         >
                                             {responsibilities.map((item, index) => (
                                                 <motion.li
@@ -437,25 +435,22 @@ export default function ProjectDetail({ onBack, project }) {
 
                             {/* Tech Stack */}
                             <motion.div
-                                initial={{ opacity: 0, y: 32 }}
-                                whileInView={{ opacity: 1, y: 0 }}
+                                initial="hidden"
+                                whileInView="visible"
                                 viewport={VIEWPORT_ONCE}
-                                transition={{ duration: 0.65, delay: 0.1, ease: EASE_OUT_EXPO }}
+                                variants={fadeUpVariants}
                                 className={`flex flex-col ${roleTitle ? 'lg:col-span-5' : 'lg:col-span-12'}`}
                             >
-                                <div className="bg-white dark:bg-[#1A2133] p-8 lg:p-12 rounded-[2.5rem] border border-gray-100 dark:border-white/5 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.05)] h-full">
-                                    <div className="flex items-center gap-4 mb-8">
+                                <div className="liquid-glass-panel p-8 lg:p-12 rounded-[2.5rem] h-full">
+                                    <div className="relative z-10 flex items-center gap-4 mb-8">
                                         <div className="p-3 rounded-2xl bg-indigo-50 dark:bg-indigo-500/10 text-indigo-500 shadow-inner">
                                             <span className="material-symbols-outlined text-2xl">integration_instructions</span>
                                         </div>
                                         <h3 className="text-sm font-extrabold tracking-widest text-[#86868B] uppercase">{t.projectDetail.techStack}</h3>
                                     </div>
                                     <motion.div
-                                        initial="hidden"
-                                        whileInView="visible"
-                                        viewport={VIEWPORT_ONCE}
                                         variants={staggerContainer}
-                                        className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-4 lg:gap-5"
+                                        className="relative z-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-4 lg:gap-5"
                                     >
                                         {techStack.map((tech) => {
                                             const iconName = tech.icon || (() => {
@@ -477,7 +472,7 @@ export default function ProjectDetail({ onBack, project }) {
                                                 <motion.div
                                                     key={tech.name}
                                                     variants={staggerItem}
-                                                    className="flex flex-col items-center justify-center p-6 bg-white dark:bg-[#111827] rounded-[1.5rem] border border-gray-100 dark:border-white/5 hover:border-indigo-100 dark:hover:border-indigo-500/30 hover:bg-indigo-50/30 dark:hover:bg-indigo-500/10 transition-all duration-300 group shadow-sm hover:shadow-md"
+                                                    className="liquid-glass-chip flex flex-col items-center justify-center p-6 rounded-[1.5rem] group"
                                                 >
                                                     <span className={`material-symbols-outlined text-4xl mb-3 ${textColor} group-hover:scale-110 group-hover:-translate-y-1 transition-transform duration-300`}>
                                                         {iconName}
@@ -498,23 +493,20 @@ export default function ProjectDetail({ onBack, project }) {
                                 whileInView="visible"
                                 viewport={VIEWPORT_ONCE}
                                 variants={fadeUpVariants}
-                                className="bg-white dark:bg-[#1A2133] p-8 lg:p-12 rounded-[2.5rem] border border-gray-100 dark:border-white/5 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.05)]"
+                                className="liquid-glass-panel p-8 lg:p-12 rounded-[2.5rem]"
                             >
-                                <div className="flex items-center gap-4 mb-10 justify-center">
+                                <div className="relative z-10 flex items-center gap-4 mb-10 justify-center">
                                     <h3 className="text-sm font-extrabold tracking-widest text-[#86868B] uppercase">Meet Our Team</h3>
                                 </div>
                                 <motion.div
-                                    initial="hidden"
-                                    whileInView="visible"
-                                    viewport={VIEWPORT_ONCE}
                                     variants={staggerContainer}
-                                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+                                    className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
                                 >
                                     {team.map((member, i) => (
                                         <motion.div
                                             key={i}
                                             variants={staggerItem}
-                                            className="flex flex-col items-center text-center p-6 rounded-3xl bg-[#FAFAFC] dark:bg-[#111827] border border-gray-100 dark:border-white/5 group hover:-translate-y-1 transition-transform duration-300"
+                                            className="liquid-glass-chip flex flex-col items-center text-center p-6 rounded-3xl group hover:-translate-y-1 transition-transform duration-300"
                                         >
                                             {member.image ? (
                                                 <div className="w-24 h-24 rounded-full mb-5 border-[4px] border-white dark:border-[#1A2133] shadow-[0_8px_16px_-6px_rgba(0,0,0,0.15)] overflow-hidden bg-white dark:bg-[#1A2133] group-hover:scale-105 transition-transform duration-300">
@@ -558,7 +550,7 @@ export default function ProjectDetail({ onBack, project }) {
                                 href={project?.github || '#'}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="w-full md:w-auto px-8 py-4 rounded-2xl bg-white dark:bg-[#1A2133] border border-gray-200 dark:border-white/10 hover:bg-gray-50 dark:hover:bg-[#2A3143] hover:border-gray-300 dark:hover:border-white/20 text-[#1D1D1F] dark:text-white font-bold flex items-center justify-center gap-3 transition-all group shadow-sm"
+                                className="liquid-glass-chip w-full md:w-auto px-8 py-4 rounded-2xl text-[#1D1D1F] dark:text-white font-bold flex items-center justify-center gap-3 group"
                             >
                                 <span className="material-symbols-outlined group-hover:rotate-12 group-hover:text-black dark:group-hover:text-white transition-transform duration-300 text-[#86868B] dark:text-gray-400">code</span>
                                 {t.projectDetail.viewSourceCode}

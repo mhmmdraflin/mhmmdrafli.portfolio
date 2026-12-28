@@ -110,18 +110,20 @@
 }
 
 /* Reusable Liquid Glass Panel & Chip (Light & Dark) */
+/* Note: avoid `transition: all` so CSS never fights Framer Motion's transform/opacity */
 .liquid-glass-panel {
     position: relative;
     overflow: hidden;
+    isolation: isolate;
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.20) 100%);
-    -webkit-backdrop-filter: blur(18px) saturate(1.35) brightness(1.04);
-    backdrop-filter: blur(18px) saturate(1.35) brightness(1.04);
+    -webkit-backdrop-filter: blur(16px) saturate(1.35) brightness(1.04);
+    backdrop-filter: blur(16px) saturate(1.35) brightness(1.04);
     border: 1px solid rgba(255, 255, 255, 0.65);
     box-shadow:
         inset 0 1px 1px rgba(255, 255, 255, 0.92),
         inset 0 -2px 10px rgba(0, 122, 255, 0.06),
         0 16px 40px -16px rgba(0, 40, 90, 0.18);
-    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .liquid-glass-panel::before {
@@ -135,8 +137,8 @@
 
 .dark .liquid-glass-panel {
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(10, 18, 40, 0.34) 100%);
-    -webkit-backdrop-filter: blur(18px) saturate(1.4) brightness(1.06);
-    backdrop-filter: blur(18px) saturate(1.4) brightness(1.06);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4) brightness(1.06);
+    backdrop-filter: blur(16px) saturate(1.4) brightness(1.06);
     border: 1px solid rgba(255, 255, 255, 0.14);
     box-shadow:
         inset 0 1px 1px rgba(255, 255, 255, 0.30),
@@ -156,7 +158,13 @@
     box-shadow:
         inset 0 1px 1px rgba(255, 255, 255, 0.9),
         0 4px 12px -6px rgba(0, 40, 90, 0.14);
-    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Avoid nested backdrop-filter inside a glass panel (prevents GPU flicker on scroll) */
+.liquid-glass-panel .liquid-glass-chip {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
 }
 
 .liquid-glass-chip:hover {
@@ -165,7 +173,6 @@
     box-shadow:
         inset 0 1px 1px rgba(255, 255, 255, 1),
         0 8px 18px -6px rgba(0, 122, 255, 0.2);
-    transform: translateY(-1px);
 }
 
 .dark .liquid-glass-chip {
