@@ -1,89 +1,130 @@
 [
     {
-        "name": "Kotlin",
-        "icon_url": "kotlin-logo.png",
-        "color_class": "bg-purple-100",
-        "img_class": "object-cover"
+        "name": "React",
+        "category": "web",
+        "icon_url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+        "color_class": "bg-sky-100"
     },
     {
-        "name": "Java",
-        "icon_url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg",
-        "color_class": "bg-red-100"
-    },
-    {
-        "name": "Dart",
-        "icon_url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg",
-        "color_class": "bg-cyan-100"
-    },
-    {
-        "name": "Flutter",
-        "icon_url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg",
-        "color_class": "bg-blue-100"
-    },
-    {
-        "name": "Figma",
-        "icon_url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg",
-        "color_class": "bg-pink-100"
+        "name": "Hono",
+        "category": "web",
+        "icon_url": "https://cdn.simpleicons.org/hono/E36002",
+        "color_class": "bg-orange-100"
     },
     {
         "name": "Laravel",
+        "category": "web",
+        "favorite": true,
         "icon_url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg",
         "color_class": "bg-red-100"
     },
     {
+        "name": "Livewire",
+        "category": "web",
+        "favorite": true,
+        "icon_url": "https://cdn.simpleicons.org/livewire/4E56A6",
+        "color_class": "bg-pink-50"
+    },
+    {
         "name": "PHP",
+        "category": "web",
         "icon_url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg",
         "color_class": "bg-indigo-100"
     },
     {
         "name": "HTML5",
+        "category": "web",
         "icon_url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
         "color_class": "bg-orange-100"
     },
     {
         "name": "CSS3",
+        "category": "web",
         "icon_url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
         "color_class": "bg-blue-100"
     },
     {
+        "name": "Kotlin",
+        "category": "mobile",
+        "favorite": true,
+        "icon_url": "kotlin-logo.png",
+        "color_class": "bg-purple-100",
+        "img_class": "object-cover"
+    },
+    {
+        "name": "Flutter",
+        "category": "mobile",
+        "favorite": true,
+        "icon_url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg",
+        "color_class": "bg-blue-100"
+    },
+    {
+        "name": "Dart",
+        "category": "mobile",
+        "icon_url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg",
+        "color_class": "bg-cyan-100"
+    },
+    {
+        "name": "Java",
+        "category": "mobile",
+        "icon_url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg",
+        "color_class": "bg-red-100"
+    },
+    {
+        "name": "Figma",
+        "category": "design",
+        "icon_url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg",
+        "color_class": "bg-pink-100"
+    },
+    {
         "name": "MySQL",
+        "category": "data",
+        "favorite": true,
         "icon_url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
         "color_class": "bg-cyan-100"
     },
     {
-        "name": "OpenAI",
-        "icon_url": "openai-logo.png",
-        "color_class": "bg-gray-100",
-        "img_class": "object-contain"
+        "name": "SQLite",
+        "category": "data",
+        "icon_url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg",
+        "color_class": "bg-blue-50"
+    },
+    {
+        "name": "Supabase",
+        "category": "data",
+        "icon_url": "https://cdn.simpleicons.org/supabase/3ECF8E",
+        "color_class": "bg-emerald-50"
     },
     {
         "name": "Claude",
+        "category": "ai",
         "icon_url": "https://cdn.simpleicons.org/claude/D97757",
         "color_class": "bg-orange-50"
     },
     {
         "name": "Gemini",
+        "category": "ai",
+        "favorite": true,
         "icon_url": "https://cdn.simpleicons.org/googlegemini/8E75B2",
         "color_class": "bg-purple-50"
     },
     {
+        "name": "OpenAI",
+        "category": "ai",
+        "icon_url": "openai-logo.png",
+        "color_class": "bg-gray-100",
+        "img_class": "object-contain"
+    },
+    {
         "name": "Git",
+        "category": "delivery",
         "icon_url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
         "color_class": "bg-red-50"
     },
     {
         "name": "GitHub",
+        "category": "delivery",
         "icon_url": "https://cdn.simpleicons.org/github/000000",
         "color_class": "bg-gray-100"
-    },
-    {
-        "name": "SQLite",
-        "icon_url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg",
-        "color_class": "bg-blue-50"
-    },
-    {
-        "name": "Livewire",
-        "icon_url": "https://cdn.simpleicons.org/livewire/4E56A6",
-        "color_class": "bg-pink-50"
     }
 ]

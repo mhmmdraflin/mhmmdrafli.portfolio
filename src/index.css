@@ -65,7 +65,7 @@
     --font-family-display: "Manrope", sans-serif;
 }
 
-/* CyberBackground gradient base — transitions with theme class */
+/* Theme variables for background transitions */
 :root {
     --cyber-bg: linear-gradient(135deg, #f5f9ff 0%, #e8f0ff 100%);
 }

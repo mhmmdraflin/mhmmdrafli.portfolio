@@ -1,7 +1,7 @@
 import { useState, useLayoutEffect } from 'react';
 import './index.css';
 import { LanguageProvider } from './context/LanguageContext';
-import CyberBackground from './components/CyberBackground';
+import { PixelAnimation } from './components/ui/PixelAnimation';
 import Header from './components/Header';
 import HomePage from './components/HomePage';
 import JourneySection from './components/JourneySection';
@@ -49,7 +49,7 @@ function App() {
   if (showDetail) {
     return (
       <LanguageProvider>
-        <CyberBackground />
+        <PixelAnimation />
         <ProjectDetail onBack={handleBackToMain} project={selectedProject} />
       </LanguageProvider>
     );
@@ -58,7 +58,7 @@ function App() {
   return (
     <LanguageProvider>
       <div className="bg-transparent text-[#1D1D1F] dark:text-[#F5F5F7] font-display min-h-screen relative overflow-x-hidden transition-colors duration-300">
-        <CyberBackground />
+        <PixelAnimation />
         <Header />
 
         {/* Screen 1: Home */}

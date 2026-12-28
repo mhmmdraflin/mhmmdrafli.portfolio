@@ -1,8 +1,8 @@
-import CyberBackground from './CyberBackground';
+import { PixelAnimation } from './ui/PixelAnimation';
 
 /**
- * AmbientBackground - Forwarding wrapper to CyberBackground for backwards compatibility.
+ * AmbientBackground - Forwarding wrapper to PixelAnimation for backwards compatibility.
  */
 export default function AmbientBackground(props) {
-    return <CyberBackground {...props} />;
+    return <PixelAnimation {...props} />;
 }
