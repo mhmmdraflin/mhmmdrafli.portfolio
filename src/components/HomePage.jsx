@@ -1,4 +1,9 @@
 import profileData from '../data/profile.json';
+import projectsData from '../data/projects.json';
+import webProjectsData from '../data/webProjects.json';
+import skillsData from '../data/skills.json';
+import certificatesData from '../data/certificates.json';
+import dicodingCertificates from '../data/dicoding_certificates.json';
 import { getAssetPath } from '../utils/assets';
 import { useLang } from '../context/LanguageContext';
 import translations from '../i18n/translations';
@@ -247,25 +252,37 @@ export default function HomePage({ onOpenCV }) {
                             ))}
                         </div>
                         
-                        <div className="grid grid-cols-2 md:grid-cols-3 gap-6 pt-4 border-t border-gray-200 dark:border-white/10">
+                        <div className="grid grid-cols-3 gap-4 md:gap-6 pt-5 border-t border-gray-200/80 dark:border-white/10">
                             <div>
-                                <div className="text-4xl font-black text-[#007AFF]">5+</div>
-                                <div className="text-[11px] uppercase tracking-wider text-gray-500 font-bold mt-1">{t.home.statsProjects}</div>
+                                <div className="text-3xl md:text-4xl font-extrabold tracking-tight tabular-nums leading-none text-[#1D1D1F] dark:text-white">
+                                    {projectsData.length + webProjectsData.length}<span className="text-[#007AFF] dark:text-[#47A1FF]">+</span>
+                                </div>
+                                <div className="text-[11px] md:text-xs uppercase tracking-[0.12em] text-[#6E6E73] dark:text-gray-400 font-semibold mt-2">
+                                    {t.home.statsProjects}
+                                </div>
                             </div>
                             <div>
-                                <div className="text-4xl font-black text-[#5856D6]">15+</div>
-                                <div className="text-[11px] uppercase tracking-wider text-gray-500 font-bold mt-1">{t.home.statsTools}</div>
+                                <div className="text-3xl md:text-4xl font-extrabold tracking-tight tabular-nums leading-none text-[#1D1D1F] dark:text-white">
+                                    {skillsData.length}<span className="text-[#007AFF] dark:text-[#47A1FF]">+</span>
+                                </div>
+                                <div className="text-[11px] md:text-xs uppercase tracking-[0.12em] text-[#6E6E73] dark:text-gray-400 font-semibold mt-2">
+                                    {t.home.statsTools}
+                                </div>
                             </div>
                             <div>
-                                <div className="text-4xl font-black text-[#34C759]">12+</div>
-                                <div className="text-[11px] uppercase tracking-wider text-gray-500 font-bold mt-1">{t.home.statsCerts}</div>
+                                <div className="text-3xl md:text-4xl font-extrabold tracking-tight tabular-nums leading-none text-[#1D1D1F] dark:text-white">
+                                    {certificatesData.length + dicodingCertificates.length}<span className="text-[#007AFF] dark:text-[#47A1FF]">+</span>
+                                </div>
+                                <div className="text-[11px] md:text-xs uppercase tracking-[0.12em] text-[#6E6E73] dark:text-gray-400 font-semibold mt-2">
+                                    {t.home.statsCerts}
+                                </div>
                             </div>
                         </div>
                     </div>
 
                     {/* Right Col (Lanyard) */}
                     {/* Compact container to prevent huge gaps. Desktop height adapts to the left column. */}
-                    <div className="w-full md:w-[320px] h-[310px] md:h-auto relative flex items-start md:items-center justify-center order-1 md:order-2 mt-2 md:mt-0 mb-4 md:mb-0">
+                    <div className="w-full md:w-[320px] h-[325px] md:h-auto relative flex items-start md:items-center justify-center order-1 md:order-2 mt-2 md:mt-0 mb-4 md:mb-0">
                         <motion.div
                             style={{ 
                                 x: dragX, 
@@ -278,7 +295,7 @@ export default function HomePage({ onOpenCV }) {
                             dragConstraints={{ top: 0, bottom: 0, left: 0, right: 0 }}
                             dragElastic={0.6}
                             whileTap={{ cursor: "grabbing" }}
-                            className="absolute top-10 md:-top-4 lg:top-0 origin-top z-10"
+                            className="absolute top-14 md:top-12 lg:top-16 origin-top z-10"
                         >
                             <div className="scale-[0.6] md:scale-[0.8] lg:scale-[0.85] origin-top pointer-events-none">
                                 <LanyardBadge profile={profile} />
