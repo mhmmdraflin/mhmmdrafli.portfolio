@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo, useRef } from 'react';
 import { useLang } from '../context/LanguageContext';
 import translations from '../i18n/translations';
 import { LiquidNavbar, NimbusIcons } from './ui/LiquidGlassNavbar';
+import PortfolioChatbot from './PortfolioChatbot';
 
 const navKeys = [
     { id: 'home', key: 'home', icon: NimbusIcons.home, fx: 'glow' },
@@ -189,10 +190,7 @@ export default function Header() {
 
     return (
         <header className="fixed top-0 left-0 w-full z-50 pointer-events-none">
-            <div className="max-w-7xl mx-auto px-4 md:px-6 pt-3 pb-2 flex items-center justify-end md:grid md:grid-cols-[1fr_auto_1fr] gap-3">
-                {/* Left spacer on desktop to keep LiquidNavbar perfectly centered */}
-                <div className="hidden md:block" aria-hidden="true" />
-
+            <div className="max-w-7xl mx-auto px-4 md:px-6 pt-3 pb-2 flex items-center justify-end md:justify-center gap-2.5 md:gap-3">
                 {/* Center: Liquid Glass Navbar (Desktop / Tablet) */}
                 <div className="hidden md:flex justify-center pointer-events-auto">
                     <LiquidNavbar
@@ -207,8 +205,9 @@ export default function Header() {
                     />
                 </div>
 
-                {/* Right: Theme Toggle + Language Switcher + Mobile Menu */}
+                {/* Controls: Chatbot + Theme Toggle + Language Switcher + Mobile Menu */}
                 <div className="pointer-events-auto flex items-center justify-end gap-2">
+                    <PortfolioChatbot />
                     <ThemeToggle />
                     <LanguageSwitcher />
                     <button

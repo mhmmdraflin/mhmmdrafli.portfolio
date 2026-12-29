@@ -138,6 +138,12 @@
         "color_class": "bg-emerald-50"
     },
     {
+        "name": "PostgreSQL",
+        "category": "data",
+        "icon_url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
+        "color_class": "bg-blue-100"
+    },
+    {
         "name": "Claude",
         "category": "ai",
         "icon_url": "https://cdn.simpleicons.org/claude/D97757",
@@ -168,5 +174,11 @@
         "category": "delivery",
         "icon_url": "https://cdn.simpleicons.org/github/000000",
         "color_class": "bg-gray-100"
+    },
+    {
+        "name": "GitHub Actions",
+        "category": "delivery",
+        "icon_url": "https://cdn.simpleicons.org/githubactions/2088FF",
+        "color_class": "bg-sky-100"
     }
 ]
